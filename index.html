@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rent Payment Gateway</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="form-container">
+        
+        <div id="details-section">
+            <h2>Rent Payment Details</h2>
+            
+            <div class="input-group">
+                <label>Name :</label>
+                <input type="text" id="userName" placeholder="Enter your full name" required>
+            </div>
+            <div class="input-group">
+                <label>Mobile No :</label>
+                <input type="tel" id="userMobile" placeholder="Enter your mobile number" required>
+            </div>
+            <div class="input-group">
+                <label>Email :</label>
+                <input type="email" id="userEmail" placeholder="Enter your email address" required>
+            </div>
+            <div class="input-group">
+                <label>House No :</label>
+                <input type="text" id="userHouse" placeholder="Enter your house number" required>
+            </div>
+            <div class="input-group">
+                <label>Date :</label>
+                <input type="text" id="autoDate" readonly style="background-color: #f0f0f0; cursor: not-allowed;">
+            </div>
+
+            <button id="submitBtn" onclick="processForm()">Proceed to Pay</button>
+        </div>
+
+        <div id="payment-section" style="display: none;">
+            <h2>Payment Gateway</h2>
+            
+            <div class="amount-box">
+                <p id="feeMessage" style="color: red; font-size: 14px; margin-bottom: 5px;"></p>
+                <h3 id="totalAmount">Total to Pay: ₹--</h3>
+                <p style="font-size: 12px; color: green; margin-top: 5px;">(Amount is strictly locked for security)</p>
+            </div>
+
+            <div id="payment-choices">
+                <p style="font-size: 14px; color: #555; margin-bottom: 15px;">Choose a Payment Method:</p>
+                <button onclick="showQR()" style="background-color: #17a2b8; margin-bottom: 10px;">Pay via Auto QR Code</button>
+                <button onclick="showLink()" style="background-color: #5f259f;">Pay via Auto UPI Link</button>
+            </div>
+
+            <div id="qr-display" style="display: none; text-align: center; margin-top: 15px;">
+                <p>Scan this QR code securely:</p>
+                <img id="qrImage" alt="Payment QR" style="width: 200px; border: 2px solid #000; border-radius: 10px; margin-top: 10px;">
+                <br>
+                <button onclick="goBack()" style="background-color: #6c757d; padding: 8px; font-size: 14px; margin-top: 15px;">Back (Change Method)</button>
+            </div>
+
+            <div id="link-display" style="display: none; text-align: center; margin-top: 15px;">
+                <p>Click below to open your payment app:</p>
+                <a href="#" id="upiLink" class="pay-link" style="display: inline-block; background: #28a745; color: white; padding: 12px 20px; text-decoration: none; border-radius: 8px; font-weight: bold; margin-top: 10px; width: 100%;">Open Payment App</a>
+                <br>
+                <button onclick="goBack()" style="background-color: #6c757d; padding: 8px; font-size: 14px; margin-top: 15px;">Back (Change Method)</button>
+            </div>
+
+            <div id="upload-section" style="display: none; margin-top: 25px; background: #eef2f3; padding: 15px; border-radius: 8px;">
+                <label style="font-weight: 600; font-size: 14px;">Upload Payment Screenshot:</label>
+                <input type="file" id="paymentScreenshot" accept="image/*" onchange="unlockSubmitButton()" style="margin-top: 10px; width: 100%;">
+                <p style="font-size: 12px; color: gray; margin-top: 5px;">(The final submit button will appear after upload)</p>
+            </div>
+
+            <button id="paidBtn" onclick="markAsPaid()" style="display: none; margin-top: 20px; background-color: #28a745; color: white; border: none; border-radius: 5px;">I Have Paid & Submitted (✔)</button>
+        </div>
+
+        <div id="success-message" style="display: none; text-align: center; margin-top: 20px;">
+            <h2 style="color: green;">Payment Submitted ✔</h2>
+            <p>Your details and screenshot have been successfully sent to the owner.</p>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
